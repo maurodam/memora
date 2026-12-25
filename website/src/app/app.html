@@ -1,0 +1,573 @@
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<header class="site-header" (keydown.escape)="closeMenu()">
+  <div class="container header-inner flex items-center justify-between">
+    <a class="brand" href="#" aria-label="Memora, torna all’inizio"
+      ><span class="brand-mark">m</span>memora<span class="brand-dot"
+        >.</span
+      ></a
+    >
+    <nav class="desktop-nav" aria-label="Navigazione principale">
+      <a href="#come-funziona">Come funziona</a
+      ><a href="#perche">Perché Memora</a><a href="#domande">FAQ</a>
+    </nav>
+    <a class="button button-small header-cta" href="#anteprima"
+      >Prova la demo</a
+    >
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-nav"
+      [attr.aria-label]="menuOpen() ? 'Chiudi menu' : 'Apri menu'"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+  </div>
+  @if (menuOpen()) {
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navigazione mobile">
+      <a href="#perche" (click)="closeMenu()">Perché Memora</a
+      ><a href="#come-funziona" (click)="closeMenu()">Come funziona</a
+      ><a href="#domande" (click)="closeMenu()">FAQ</a
+      ><a href="#anteprima" (click)="closeMenu()">Prova la demo</a>
+    </nav>
+  }
+</header>
+<main id="contenuto">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>I tuoi ricordi.<br /><em>Nello stesso ordine.</em></h1>
+        <p class="hero-description">
+          Digitalizza le foto di famiglia con il tuo scanner. Memora le
+          organizza sul Mac, pagina per pagina, come nel tuo album.
+        </p>
+        <div class="hero-actions">
+          <button
+            class="button desktop-download"
+            (click)="download.showModal()"
+          >
+            <app-icon name="apple" />Scarica per Mac
+          </button>
+          <a class="button button-outline" href="#anteprima"
+            ><app-icon name="play" />Prova la demo</a
+          >
+          <a class="button button-outline mobile-video" href="#film"
+            >Video · 36 s</a
+          >
+        </div>
+        <p class="availability">
+          <app-icon name="lock" /> macOS 13+ <span>·</span> Nessun account
+          <span>·</span> Nessun cloud
+        </p>
+      </div>
+      <div class="keepsakes">
+        <img class="print rear" src="images/demo/photo-11.jpg" alt="" />
+        <img class="print middle" src="images/demo/photo-08.jpg" alt="" />
+        <figure class="print memory-photo">
+          <img
+            src="images/holiday.jpg"
+            alt="Due bambini giocano sulla spiaggia"
+            width="1200"
+            height="800"
+            fetchpriority="high"
+          />
+          <figcaption>
+            Estate ’98
+            <svg viewBox="0 0 42 38" aria-hidden="true">
+              <path
+                d="M22 33C18 27 -3 16 5 7Q13 0 21 15C24 0 42 0 37 14Q34 22 18 35"
+              />
+            </svg>
+          </figcaption>
+        </figure>
+        <a
+          href="#anteprima"
+          class="mini-album"
+          aria-label="Prova la demo dell’album Estate ’98"
+        >
+          <strong><app-icon name="album" />Estate ’98 <span>01</span></strong>
+          @for (photo of photos.slice(0, 3); track photo.src) {
+            <img [src]="photo.src" alt="" />
+          }
+          <span><app-icon name="scan" /></span>
+        </a>
+        <svg class="arrow" viewBox="0 0 150 75" aria-hidden="true">
+          <path d="M4 5C15 61 95 78 139 30M112 34L142 27L135 56" />
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section
+    class="preview-section"
+    id="anteprima"
+    aria-labelledby="preview-heading"
+  >
+    <div class="container">
+      <div class="section-intro preview-intro">
+        <div>
+          <span class="eyebrow">Demo interattiva</span>
+          <h2 id="preview-heading">Una pagina alla volta.</h2>
+        </div>
+        <p>
+          Seleziona lo spazio evidenziato per simulare una scansione. Bastano
+          quattro foto per completare l’album.
+        </p>
+      </div>
+      <div class="app-window">
+        <div class="window-top">
+          <span class="window-dots" aria-hidden="true"
+            ><i></i><i></i><i></i></span
+          ><span>Memora</span
+          ><span class="demo-label">Anteprima interattiva</span>
+        </div>
+        <div class="workspace">
+          <aside class="album-sidebar">
+            <div class="sidebar-title">
+              <app-icon name="album" /><strong>I miei album</strong>
+            </div>
+            <div class="album-selected">
+              <span class="mini-cover"><app-icon name="image" /></span>
+              <div>
+                <strong>Estate ’98</strong
+                ><small>{{ pages().length }} pagine</small>
+              </div>
+            </div>
+            <span class="sidebar-label">PAGINE DELL’ALBUM</span>
+            <div class="page-list">
+              @for (p of pages(); track p) {
+                <button
+                  type="button"
+                  class="page-button"
+                  [class.active]="page() === p"
+                  [attr.aria-pressed]="page() === p"
+                  (click)="selectPage(p)"
+                >
+                  <app-icon name="album" /><span>Pagina 0{{ p + 1 }}</span
+                  ><small>{{ filled()[p] }}/4</small>
+                </button>
+              }
+            </div>
+            <div class="sidebar-bottom">
+              <app-icon name="lock" /> I tuoi file, sul tuo computer.
+            </div>
+          </aside>
+          <div class="album-main">
+            <div class="album-toolbar">
+              <div>
+                <h3>Estate ’98 · Pagina {{ page() + 1 }}</h3>
+              </div>
+              <span class="format-chip">JPEG · 300 DPI</span>
+            </div>
+            <div class="photo-grid"
+              (touchstart)="startSwipe($event)"
+              (touchend)="endSwipe($event)" [attr.aria-busy]="scanning()">
+              @for (slot of slots; track slot) {
+                <div
+                  class="photo-slot"
+                  [class.photo-scanning]="scanning() && slot === count()"
+                  [class.photo-filled]="slot < count()"
+                  [class.photo-next]="slot === count()"
+                >
+                  @if (slot < count()) {
+                    <img
+                      [src]="photos[page() * 4 + slot].src"
+                      [alt]="photos[page() * 4 + slot].alt"
+                      width="600"
+                      height="400"
+                      loading="lazy"
+                    /><span class="photo-number">0{{ slot + 1 }}</span>
+                  } @else if (slot === count()) {
+                    <button
+                      class="slot-action"
+                      (click)="scan()"
+                      [disabled]="scanning()"
+                    >
+                      <app-icon name="scan" />{{
+                        scanning() ? "Attendi…" : "Scansiona qui"
+                      }}
+                    </button>
+                  } @else {
+                    <span>Foto 0{{ slot + 1 }}</span>
+                  }
+                  <span class="scan-light" aria-hidden="true"></span>
+                </div>
+              }
+            </div>
+            <div class="scan-toolbar">
+              <div class="progress-info">
+                <span class="scan-status" role="status">{{
+                  scanning()
+                    ? "Scansione in corso…"
+                    : done()
+                      ? "Album completato!"
+                      : total() + " di " + capacity() + " foto"
+                }}</span>
+                <progress
+                  aria-label="Foto nell’album"
+                  [value]="total()"
+                  [max]="capacity()"
+                ></progress>
+              </div>
+              <div class="scan-controls">
+                <button
+                  class="reset-button"
+                  aria-label="Ricomincia la demo"
+                  title="Ricomincia la demo"
+                  (click)="reset()"
+                >
+                  <app-icon name="reset" />
+                </button>
+                @if (done()) {
+                  @if (pages().length === 2) {
+                    <button class="continue" (click)="extend()">
+                      Aggiungi pagina
+                    </button>
+                  }
+                  <button
+                    class="button scan-button"
+                    (click)="download.showModal()"
+                  >
+                    <app-icon name="apple" />Scarica per Mac
+                  </button>
+                } @else {
+                  <button
+                    class="button scan-button"
+                    [disabled]="scanning()"
+                    (click)="scan()"
+                  >
+                    <app-icon name="scan" />{{
+                      scanning()
+                        ? "Scansione…"
+                        : "Simula scansione"
+                    }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-caption">
+        La demo usa foto di esempio. Non accede allo scanner e non salva file.
+      </p>
+    </div>
+  </section>
+
+  <section class="how-section" id="come-funziona" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="center-intro">
+        <span class="eyebrow">DALLA PRIMA PAGINA ALL’ULTIMA</span>
+        <h2 id="how-heading">Un gesto familiare.<br />Un modo più semplice.</h2>
+        <p>Tieni aperto il tuo album. Memora segue il tuo ritmo.</p>
+      </div>
+      <figure class="story-film" id="film">
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster="video/memora.jpg"
+          width="1280"
+          height="720"
+          aria-label="Come funziona Memora, dall’album di carta al Mac"
+        >
+          <source src="video/memora.mp4" type="video/mp4" />
+          <a href="video/memora.mp4">Scarica il video di Memora</a>
+        </video>
+        <figcaption>
+          <details>
+            <summary>Descrizione del video · 36 secondi</summary>
+            <p>
+              Una donna sfoglia un vecchio album di famiglia. Solleva una foto
+              al mare e pensa «Sarebbe bello riuscire a salvare questi ricordi e
+              digitalizzarli».
+            </p>
+            <p>
+              Nella dimostrazione animata crea in Memora l’album “Estate ’98” e
+              prepara quattro spazi su ciascuna delle due pagine. Mette la prima
+              stampa sullo scanner e scansiona le foto una alla volta, seguendo
+              l’ordine dell’album.
+            </p>
+            <p>
+              Memora seleziona ogni volta lo spazio successivo, anche sulla
+              seconda pagina. Alla fine, le otto foto sono nelle stesse
+              posizioni sulla carta e sul Mac. Una melodia strumentale
+              accompagna il video.
+            </p>
+          </details>
+        </figcaption>
+      </figure>
+      <div class="steps-grid grid md:grid-cols-3 gap-6">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-icon"><app-icon name="album" /></span
+            ><span class="step-number">01</span>
+          </div>
+          <h3>Crea il tuo album</h3>
+          <p>
+            Dagli un nome, scegli le pagine e prepara lo spazio per le foto.
+            Ricrea la disposizione del tuo album analogico.
+          </p>
+          <div class="step-detail">
+            <app-icon name="album" /><span
+              >Estate ’98<small>2 pagine · 8 fotografie</small></span
+            >
+          </div>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-icon"><app-icon name="scan" /></span
+            ><span class="step-number">02</span>
+          </div>
+          <h3>Scansiona in sequenza</h3>
+          <p>
+            Segui l’ordine delle foto. Dopo ogni acquisizione, Memora seleziona
+            il prossimo spazio da completare.
+          </p>
+          <div
+            class="scan-sequence"
+            aria-label="Prima foto completata, seconda foto da scansionare, terza foto in attesa"
+          >
+            <span class="sequence-done"><app-icon name="check" /></span
+            ><span class="sequence-line"></span
+            ><span class="sequence-next"><app-icon name="scan" /></span
+            ><span class="sequence-line"></span><span>03</span>
+          </div>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-icon"><app-icon name="folder" /></span
+            ><span class="step-number">03</span>
+          </div>
+          <h3>Ritrova tutto, in ordine</h3>
+          <p>
+            Le immagini finiscono nella cartella che hai scelto, organizzate per
+            album e pagina. Pronte da aprire anche fuori da Memora.
+          </p>
+          <div class="step-detail">
+            <app-icon name="folder" /><span
+              >Estate ’98<small>page-001 / photo-001.jpg</small></span
+            >
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="why-section" id="perche" aria-labelledby="why-heading">
+    <div class="container why-layout">
+      <div class="why-copy">
+        <span class="eyebrow">MENO PASSAGGI, PIÙ RICORDI</span>
+        <h2 id="why-heading">Scansionare è solo <br />metà del lavoro.</h2>
+        <p>
+          Il resto? Ritrovare i file, rinominarli, capire quale foto viene
+          prima. Con Memora, l’organizzazione inizia ancora prima della
+          scansione.
+        </p>
+        <a class="text-link" href="#come-funziona">Rivedi i tre passaggi</a>
+      </div>
+      <div class="comparison">
+        <div class="comparison-before">
+          <span class="comparison-tag">Come fai ora</span>
+          <h3>“Dove ho salvato Immagine1?”</h3>
+          <ul>
+            <li><span>01</span> Scansiona una foto</li>
+            <li><span>02</span> Cerca il file nella cartella</li>
+            <li><span>03</span> Rinomina, sposta, riordina</li>
+            <li><span>04</span> Ricomincia da capo</li>
+          </ul>
+        </div>
+        <div class="comparison-after">
+          <span class="comparison-tag">CON MEMORA</span>
+          <h3>Scansiona. È già al suo posto.</h3>
+          <ul>
+            <li><app-icon name="check" /> Un album con le sue pagine</li>
+            <li><app-icon name="check" /> Ogni foto nella giusta sequenza</li>
+            <li><app-icon name="check" /> File nominati e organizzati</li>
+            <li><app-icon name="check" /> Avanti con il prossimo ricordo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="files-section" aria-labelledby="files-heading">
+    <div class="container files-panel">
+      <div class="files-copy">
+        <span class="eyebrow">UNA COPIA DIGITALE. DAVVERO TUA.</span>
+        <h2 id="files-heading">I ricordi sono tuoi.<br />Anche i file.</h2>
+        <p>
+          Il tuo album prende forma in digitale, ma le fotografie restano
+          normali file nelle tue cartelle. Puoi aprirle, copiarle e conservarle
+          dove preferisci.
+        </p>
+        <div class="files-benefits">
+          <span><app-icon name="check" /> Ordine dell’album preservato</span
+          ><span><app-icon name="check" /> Immagini JPEG e PNG</span
+          ><span><app-icon name="check" /> Salvataggio sul computer</span>
+        </div>
+      </div>
+      <div class="folder-window">
+        <div class="folder-window-header">
+          <app-icon name="folder" /><span>Estate ’98</span
+          ><small>La tua cartella</small>
+        </div>
+        <div class="folder-tree">
+          <div class="tree-page">
+            <app-icon name="folder" /><strong>page-001</strong>
+          </div>
+          <div class="tree-photo">
+            <app-icon name="image" /><span>photo-001.jpg</span
+            ><app-icon name="check" />
+          </div>
+          <div class="tree-photo">
+            <app-icon name="image" /><span>photo-002.jpg</span
+            ><app-icon name="check" />
+          </div>
+          <div class="tree-page">
+            <app-icon name="folder" /><strong>page-002</strong>
+          </div>
+          <div class="tree-photo">
+            <app-icon name="image" /><span>photo-001.jpg</span
+            ><app-icon name="check" />
+          </div>
+        </div>
+        <div class="folder-window-footer">
+          <app-icon name="lock" /> Nessun account. Nessun caricamento nel cloud.
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="faq-section" id="domande" aria-labelledby="faq-heading">
+    <div class="container faq-layout">
+      <div class="faq-intro">
+        <span class="eyebrow">PRIMA DI INIZIARE</span>
+        <h2 id="faq-heading">Qualche domanda?<br />È tutto qui.</h2>
+        <p>Le cose da sapere sul tuo<br />prossimo album digitale.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>
+            Su quali computer posso usare Memora?<app-icon name="chevron" />
+          </summary>
+          <p>
+            Puoi scaricare Memora per macOS 13 o successivo, su Mac Intel e
+            Apple Silicon. Le versioni Windows e Linux non sono ancora
+            disponibili.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Cosa significa mantenere l’album 1:1?<app-icon name="chevron" />
+          </summary>
+          <p>
+            Ricrei le pagine, la sequenza e la posizione delle foto del tuo
+            album analogico in un album virtuale. Memora ti aiuta a mantenerne
+            la struttura: non riconosce o ricostruisce automaticamente le pagine
+            da una scansione.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Dove vengono salvate le fotografie?<app-icon name="chevron" />
+          </summary>
+          <p>
+            Nella cartella che scegli sul tuo computer. I file hanno nomi
+            ordinati per pagina e foto; puoi suddividerli in cartelle per pagina
+            oppure raccoglierli nella cartella dell’album. Li ritrovi nel
+            normale gestore dei file, come il Finder su Mac.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Serve uno scanner particolare?<app-icon name="chevron" />
+          </summary>
+          <p>
+            La compatibilità dipende dal sistema operativo e dai driver dello
+            scanner. La demo sul sito non verifica la compatibilità del tuo
+            scanner.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Memora rende lo scanner più veloce?<app-icon name="chevron" />
+          </summary>
+          <p>
+            Il vantaggio è nel flusso di lavoro: meno passaggi manuali per
+            selezionare la prossima foto, nominare i file e organizzarli. La
+            velocità di acquisizione dipende dallo scanner e dalle impostazioni
+            utilizzate.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="closing-section">
+    <div class="container closing-inner">
+      <span class="eyebrow">IL PASSATO MERITA UN FUTURO</span>
+      <h2>
+        Apri un vecchio album.<br /><span class="highlight"
+          >Comincia una nuova storia.</span
+        >
+      </h2>
+      <p>Stesse fotografie. Stesso ordine. Un posto anche in digitale.</p>
+      <button class="button" (click)="download.showModal()">
+        <app-icon name="apple" />Scarica per Mac</button
+      ><span class="closing-note"
+        >Per macOS 13 e successivi · Apple Silicon e Intel</span
+      >
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#"
+      ><span class="brand-mark">m</span>memora<span class="brand-dot"
+        >.</span
+      ></a
+    >
+    <p>Per le foto che hanno una storia.</p>
+    <span>© 2026 Memora</span>
+  </div>
+</footer>
+
+<dialog #download aria-labelledby="download-title">
+  <button
+    class="reset-button dismiss"
+    aria-label="Chiudi"
+    (click)="download.close()"
+  >
+    <app-icon name="close" />
+  </button>
+  <h2 id="download-title">Scarica per Mac</h2>
+  <p>Seleziona il tuo Mac. Serve macOS 13 o successivo.</p>
+  <div aria-live="polite">
+    @if (!downloadsReady()) {
+      <p>Verifico i download disponibili…</p>
+    }
+    @for (option of macOptions; track option.key) {
+      @if (macDownloadUrls()[option.key]; as url) {
+        <a class="download-choice" [href]="url"
+          ><app-icon name="apple" /><span
+            ><strong>{{ option.title }}</strong
+            >{{ option.description }}</span
+          ><app-icon name="download"
+        /></a>
+      }
+    }
+    @if (
+      downloadsReady() && (!macDownloadUrls().arm64 || !macDownloadUrls().x64)
+    ) {
+      <p>
+        Se manca la tua versione,
+        <a [href]="releasesUrl">cerca i download su GitHub</a>.
+      </p>
+    }
+  </div>
+  <details>
+    <summary>Come riconosco il mio Mac?</summary>
+    <p>
+      Apri il menu Apple in alto a sinistra e scegli “Informazioni su questo
+      Mac”. Se leggi “Chip Apple”, scegli Apple Silicon. Se leggi “Processore
+      Intel”, scegli Intel.
+    </p>
+  </details>
+</dialog>

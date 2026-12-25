@@ -1,0 +1,29 @@
+/* Change this file to rebrand the whole website. Components use semantic tokens. */
+:root {
+  --palette-ivory: #fcf9f1;
+  --palette-linen: #ede3d2;
+  --palette-olive: #214b3f;
+  --palette-terracotta: #ad4e32;
+  --palette-charcoal: #212f29;
+  --color-brand: var(--palette-olive);
+  --color-brand-hover: color-mix(in srgb, var(--palette-olive) 85%, #000000);
+  --color-accent: color-mix(in srgb, var(--palette-terracotta) 22%, var(--palette-ivory));
+  --color-ink: var(--palette-charcoal);
+  --color-muted: color-mix(in srgb, var(--palette-charcoal) 80%, var(--palette-ivory));
+  --color-paper: var(--palette-ivory);
+  --color-surface: color-mix(in srgb, var(--palette-linen) 40%, var(--palette-ivory));
+  --color-surface-deep: var(--palette-linen);
+  --color-border: color-mix(in srgb, var(--palette-charcoal) 22%, var(--palette-ivory));
+  --color-on-brand: var(--palette-ivory);
+  --color-on-accent: var(--palette-charcoal);
+  --color-window: color-mix(in srgb, var(--palette-linen) 18%, var(--palette-ivory));
+  --color-window-dot: var(--palette-terracotta);
+  --color-brand-label: var(--palette-linen);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --radius-control: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-window: 1.125rem;
+  --shadow-card: 0 16px 48px color-mix(in srgb, var(--color-brand) 10%, transparent);
+  --shadow-window: 0 28px 80px color-mix(in srgb, var(--color-brand) 12%, transparent);
+  --content-width: 1160px;
+}
